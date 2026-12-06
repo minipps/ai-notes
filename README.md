@@ -36,15 +36,17 @@ Admission details are on the single-master pages: [CyTI](https://www.uc3m.es/mas
 | 1. Transformers | 5–9 | Levels 1–2 | A GPT from scratch (nanoGPT) with 10–30M parameters, trained on TinyStories |
 | 2. Post-training and small models | 10–14 | Level 3, Track A | Fine-tune SmolLM2-360M with LoRA and DPO using TRL. Quantize it and plot perplexity against size |
 | 3. Detection | 15–22 | Track B | Implement log-prob, Fast-DetectGPT and Binoculars with small scorer models. Fine-tune an encoder classifier (DeBERTa-v3, or XLM-R for Spanish). Evaluate on RAID and AuTexTification, attack the detector by paraphrasing, and report TPR at 1% FPR rather than accuracy |
-| 4. Safety | 15–26, alongside phase 3 | Track C | Work through the ARENA curriculum. Replicate induction heads or the IOI circuit on GPT-2 small with TransformerLens. Train a sparse autoencoder (SAE) on a small model |
-| 5. Combining the tracks | During the master | The frontier papers | The TFM (ideas below) |
+| 4. Safety | 15–26, alongside phase 3 | Track C | Work through ARENA's evals and RL chapters. Run a jailbreak or sycophancy eval on two small open models |
+| 5. Interpretability and model surgery | 23–34 | Track D | ARENA's interpretability chapter. Replicate the IOI circuit on GPT-2 small with TransformerLens, and train a sparse autoencoder (SAE) on a small model. Steer a small chat model with a CAA vector. Abliterate it, and plot refusal rate against capability loss. Merge two fine-tunes with task arithmetic in mergekit. Compile a RASP program with Tracr and read its weights |
+| 6. Combining the tracks | During the master | The frontier papers | The TFM (ideas below) |
 
 ## Courses and tools
 
 - **Textbook and code:** Prince's *Understanding Deep Learning* (free PDF); Karpathy's *Zero to Hero* videos and the nanoGPT and nanochat repositories.
 - **University courses:** Stanford CS224N (NLP) and CS336 (*Language Modeling from Scratch*, the best fit for small models). Both have lectures online.
 - **Safety:** ARENA (free safety-engineering exercises) and BlueDot Impact's AI safety courses. Later, MATS and the Anthropic Fellows program are routes into safety research.
-- **Libraries:** TransformerLens or nnsight for interpretability; Hugging Face TRL for fine-tuning.
+- **Interpretability:** Neel Nanda's *Concrete Steps to Get Started in Transformer Mechanistic Interpretability* guide; Neuronpedia to browse SAE features.
+- **Libraries:** TransformerLens or nnsight for interpretability; SAELens to train SAEs; Hugging Face TRL for fine-tuning; mergekit for merging.
 
 ## TFM ideas
 
@@ -52,3 +54,4 @@ Admission details are on the single-master pages: [CyTI](https://www.uc3m.es/mas
 2. **What does a detector actually learn?** Probe a fine-tuned detector, or train an SAE on it, to see whether it relies on style, on topic or on artefacts.
 3. **How small can a monitor be?** In an AI Control setup, use small models as trusted monitors of chain-of-thought or agent logs, and plot how often they catch misbehaviour against their size.
 4. **Does safety survive distillation?** Distil a safety-trained, or deliberately misaligned, teacher into a small student and measure which behaviours transfer.
+5. **Is "sounds like AI" a direction?** Look for a direction in a small generator's activations that detectors pick up, then steer or abliterate it. If removing it is cheap, detectors are fragile; if it isn't, that is evidence they are robust. Either result is useful.
